@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МебельПремиум - Качественная мебель для вашего дома</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>МебельПремиум</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#catalog" class="nav-link">Каталог</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Контакты</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Floating decorative elements -->
+        <div class="floating-element" style="top: 15%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="top: 70%; left: 15%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="top: 30%; right: 20%; animation-delay: 4s;"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>Лучшая мебель 2024</span>
+            </div>
+            <h1 class="hero-title">Создайте уютный дом с нашей мебелью</h1>
+            <p class="hero-subtitle">Качественная мебель для гостиной, спальни, кухни и офиса. Дизайн, который вдохновляет.</p>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Бесплатная доставка</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Гарантия 2 года</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Сборка включена</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button class="cta-button primary" onclick="scrollToCatalog()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Смотреть каталог
+                </button>
+                <button class="cta-button secondary" onclick="scrollToContact()">
+                    <i class="fas fa-phone"></i>
+                    Связаться с нами
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-card">
+                <div class="card-badge">
+                    <i class="fas fa-fire"></i>
+                    <span>Хит продаж</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Современная мебель">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Категории мебели</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('living')">
+                    <i class="fas fa-couch"></i>
+                    <h3>Гостиная</h3>
+                    <p>Диваны, кресла, тумбы</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('bedroom')">
+                    <i class="fas fa-bed"></i>
+                    <h3>Спальня</h3>
+                    <p>Кровати, шкафы, комоды</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('kitchen')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Кухня</h3>
+                    <p>Кухонные гарнитуры</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('office')">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Офис</h3>
+                    <p>Столы, стулья, шкафы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <h2 class="section-title">Каталог мебели</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterByCategory('all')">Все</button>
+                <button class="filter-btn" onclick="filterByCategory('living')">Гостиная</button>
+                <button class="filter-btn" onclick="filterByCategory('bedroom')">Спальня</button>
+                <button class="filter-btn" onclick="filterByCategory('kitchen')">Кухня</button>
+                <button class="filter-btn" onclick="filterByCategory('office')">Офис</button>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>О компании МебельПремиум</h2>
+                    <p>Мы специализируемся на производстве и продаже качественной мебели для дома и офиса. Наша миссия - создавать комфортные и стильные интерьеры для наших клиентов.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <h4>Качество</h4>
+                            <p>Используем только лучшие материалы</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <h4>Доставка</h4>
+                            <p>Быстрая доставка по всей стране</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tools"></i>
+                            <h4>Сборка</h4>
+                            <p>Профессиональная сборка мебели</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Наша мастерская">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@mebelpremium.ru</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>ул. Мебельная, 123, Москва</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <textarea placeholder="Сообщение" rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>МебельПремиум</h3>
+                    <p>Качественная мебель для вашего дома</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#catalog">Гостиная</a></li>
+                        <li><a href="#catalog">Спальня</a></li>
+                        <li><a href="#catalog">Кухня</a></li>
+                        <li><a href="#catalog">Офис</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>info@mebelpremium.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 МебельПремиум. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for product details -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
